@@ -122,6 +122,10 @@ let arKitDocResources = [
     "ARWorldTrackingConfiguration",
 ].map(docResource)
 
+let keychainDocResources = [
+    "Keychain",
+].map(docResource)
+
 let coreMotionDocResources = [
     "CMAbsoluteAltitudeData",
     "CMAccelerometerData",
@@ -218,6 +222,11 @@ let package = Package(
             type: .dynamic,
             targets: ["GodotApplePluginsCoreHaptics"]
         ),
+        .library(
+            name: "GodotApplePluginsKeychain",
+            type: .dynamic,
+            targets: ["GodotApplePluginsKeychain"]
+        ),
         .executable(
             name: "GodotApplePluginsStubGenerator",
             targets: ["GodotApplePluginsStubGenerator"]
@@ -241,6 +250,7 @@ let package = Package(
                 "GodotApplePluginsARKit",
                 "GodotApplePluginsCoreMotion",
                 "GodotApplePluginsCoreHaptics",
+                "GodotApplePluginsKeychain",
             ],
             path: "Sources/GodotApplePlugins",
             swiftSettings: swiftSettings,
@@ -295,6 +305,12 @@ let package = Package(
             path: "Sources/GodotCoreHaptics",
             exclude: ["CoreHapticsGuide.md"],
             resources: coreHapticsDocResources
+        ),
+        pluginTarget(
+            name: "GodotApplePluginsKeychain",
+            path: "Sources/GodotKeychain",
+            exclude: ["KeychainGuide.md"],
+            resources: keychainDocResources
         ),
         .executableTarget(
             name: "GodotApplePluginsStubGenerator"

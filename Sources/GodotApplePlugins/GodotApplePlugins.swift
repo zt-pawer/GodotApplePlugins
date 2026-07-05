@@ -6,6 +6,7 @@ import GodotApplePluginsCoreHaptics
 import GodotApplePluginsCoreMotion
 import GodotApplePluginsFoundation
 import GodotApplePluginsGameCenter
+import GodotApplePluginsKeychain
 import GodotApplePluginsStoreKit
 
 private let godotApplePluginsMinimumInitializationLevel: ExtensionInitializationLevel = {
@@ -18,6 +19,7 @@ private let godotApplePluginsMinimumInitializationLevel: ExtensionInitialization
         godotApplePluginsARKitMinimumInitializationLevel,
         godotApplePluginsCoreMotionMinimumInitializationLevel,
         godotApplePluginsCoreHapticsMinimumInitializationLevel,
+        godotApplePluginsKeychainMinimumInitializationLevel,
     ].min(by: { $0.rawValue < $1.rawValue }) ?? .scene
 }()
 
@@ -30,10 +32,12 @@ public func godotApplePluginsInitialize(level: ExtensionInitializationLevel) {
     godotApplePluginsARKitInitialize(level: level)
     godotApplePluginsCoreMotionInitialize(level: level)
     godotApplePluginsCoreHapticsInitialize(level: level)
+    godotApplePluginsKeychainInitialize(level: level)
 }
 
 public func godotApplePluginsDeinitialize(level: ExtensionInitializationLevel) {
     godotApplePluginsCoreHapticsDeinitialize(level: level)
+    godotApplePluginsKeychainDeinitialize(level: level)
     godotApplePluginsCoreMotionDeinitialize(level: level)
     godotApplePluginsARKitDeinitialize(level: level)
     godotApplePluginsAuthenticationServicesDeinitialize(level: level)
